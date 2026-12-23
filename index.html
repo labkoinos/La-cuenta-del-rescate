@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Quién paga la Ley de Rescate Económico?</title>
+<meta name="description" content="Guía ciudadana sobre quién asume el costo de la Ley de Rescate Económico de Colombia.">
+<meta name="author" content="Pablo Angarita Villa, Koinos Lab">
+<meta property="og:site_name" content="Koinos Lab">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="¿Quién paga la Ley de Rescate Económico?">
+<meta property="og:description" content="Guía ciudadana sobre quién asume el costo de la Ley de Rescate Económico de Colombia.">
+<style>
+:root { --tinta:#1f2933; --suave:#52606d; --linea:#d5dbe1; --fondo:#f6f7f8; --papel:#fff; --acento:#1f4e79; --calido:#b5391f; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:72px; }
+body { margin:0; background:var(--fondo); color:var(--tinta); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
+main, footer { max-width:1100px; margin:0 auto; padding:0 16px; }
+h1 { font-size:clamp(1.7rem,5.5vw,2.7rem); line-height:1.15; margin:0 0 12px; text-wrap:balance; }
+h2 { font-size:clamp(1.3rem,3.6vw,1.7rem); line-height:1.25; margin:0 0 8px; }
+h3 { font-size:1.08rem; line-height:1.3; margin:0 0 6px; }
+section { padding:30px 0; border-top:1px solid var(--linea); }
+section:first-child { border-top:0; }
+p { margin:0 0 12px; max-width:70ch; }
+a { color:var(--acento); }
+a:focus-visible, button:focus-visible, summary:focus-visible, .tabla:focus-visible { outline:3px solid #f0a202; outline-offset:2px; }
+.entrada { font-size:1.12rem; }
+.nota { font-size:.88rem; color:var(--suave); }
+.aviso { background:#fff8e6; border:1px solid #e3c878; border-radius:6px; padding:10px 14px; font-size:.94rem; max-width:none; }
+.rejilla { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); margin:16px 0; }
+.tarjeta { background:var(--papel); border:1px solid var(--linea); border-radius:6px; padding:16px; display:flex; flex-direction:column; }
+.tarjeta p { font-size:.95rem; }
+.tarjeta .accion { margin-top:auto; }
+.cifra { font-size:1.75rem; font-weight:700; line-height:1.15; color:var(--acento); margin-bottom:6px; font-variant-numeric:tabular-nums; }
+.boton { display:inline-flex; align-items:center; min-height:44px; padding:8px 16px; border-radius:6px; background:var(--acento); color:#fff; font-weight:600; text-decoration:none; border:1px solid var(--acento); }
+.boton.claro { background:var(--papel); color:var(--acento); }
+.botones { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0 0; }
+.tabla { overflow-x:auto; background:var(--papel); border:1px solid var(--linea); border-radius:6px; margin:12px 0; }
+table { border-collapse:collapse; width:100%; font-size:.92rem; min-width:560px; }
+th, td { text-align:left; vertical-align:top; padding:9px 12px; border-bottom:1px solid var(--linea); }
+tr:last-child td { border-bottom:0; }
+th { background:#eef2f5; }
+.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.barras { list-style:none; padding:0; margin:14px 0; display:grid; gap:12px; }
+.barras .rotulo { display:flex; justify-content:space-between; gap:12px; font-size:.95rem; }
+.barras .riel { display:block; height:14px; background:#e4e9ed; border-radius:3px; overflow:hidden; }
+.barras .riel span { display:block; height:100%; background:var(--acento); }
+.barras.calida .riel span { background:var(--calido); }
+details { background:var(--papel); border:1px solid var(--linea); border-radius:6px; margin:8px 0; padding:0 16px; }
+summary { cursor:pointer; font-weight:600; padding:12px 0; min-height:44px; }
+footer { font-size:.88rem; color:var(--suave); padding:20px 16px 36px; border-top:1px solid var(--linea); }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+.barra { position:sticky; top:0; z-index:1100; background:#fff; border-bottom:1px solid #d5dbe1; }
+.barra-int { max-width:1100px; margin:0 auto; padding:6px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 16px; }
+.marca { font-weight:700; color:#1f2933; text-decoration:none; min-height:44px; display:flex; align-items:center; }
+.barra ul { list-style:none; display:flex; flex-wrap:wrap; gap:4px; margin:0; padding:0; }
+.barra li a { display:flex; align-items:center; min-height:44px; padding:4px 12px; border-radius:6px; color:#1f4e79; text-decoration:none; font-size:.95rem; }
+.barra li a:hover { background:#eef2f5; }
+.barra li a[aria-current="page"] { font-weight:700; box-shadow:inset 0 -3px 0 #1f4e79; border-radius:0; }
+.barra a:focus-visible, .menu:focus-visible { outline:3px solid #f0a202; outline-offset:-2px; }
+.menu { display:none; font:inherit; font-weight:600; min-height:44px; padding:4px 14px; border:1px solid #8a96a1; border-radius:6px; background:#fff; color:#1f2933; cursor:pointer; }
+@media (max-width:719px) {
+  .js .menu { display:block; }
+  .barra ul { width:100%; flex-direction:column; padding-bottom:6px; }
+  .js .barra ul:not(.abierto) { display:none; }
+}
+</style>
+</head>
+<body>
+<nav class="barra" aria-label="Principal"><div class="barra-int"><a class="marca" href="index.html">Koinos Lab · Ley de Rescate</a><button class="menu" type="button" aria-expanded="false" aria-controls="enlaces">Menú</button><ul id="enlaces"><li><a href="index.html" aria-current="page">Inicio</a></li><li><a href="mapa-cali.html">Mapa de Cali</a></li><li><a href="metodologia.html">Datos y Metodología</a></li><li><a href="index.html#documentos">Documentos</a></li></ul></div></nav>
+<script>document.documentElement.classList.add("js");(function(){var b=document.querySelector(".menu"),u=document.getElementById("enlaces");function f(a){u.classList.toggle("abierto",a);b.setAttribute("aria-expanded",a);}b.onclick=function(){f(!u.classList.contains("abierto"));};u.onclick=function(){f(false);};document.addEventListener("keydown",function(e){if(e.key==="Escape"&&u.classList.contains("abierto")){f(false);b.focus();}});})();</script>
+<main>
+<section>
+  <h1>¿Quién paga la Ley de Rescate Económico?</h1>
+  <p class="entrada">La cuenta recae sobre todo en los asalariados formales de ingreso medio-alto y en las empresas grandes. Los hogares pobres aportan menos dinero, pero les cuesta más esfuerzo.</p>
+  <p class="nota">Una investigación de <strong>Koinos Lab</strong>. Por <strong>Pablo Angarita Villa</strong>, politólogo especialista en desarrollo territorial y gestión pública</p>
+  <p class="aviso"><strong>Estado de la ley:</strong> el Congreso la aprobó el 21 de diciembre de 2026. Al 22 de diciembre faltaba la sanción presidencial. Esta guía usa el texto conciliado; si una cifra viene de una versión anterior, lo decimos.</p>
+  <div class="botones"><a class="boton" href="mapa-cali.html">Ver el mapa de Cali</a><a class="boton claro" href="#documentos">Descargar la investigación</a></div>
+</section>
+
+<section id="cambios">
+  <h2>Lo que cambia, en cuatro cifras</h2>
+  <div class="rejilla">
+    <article class="tarjeta"><div class="cifra">+5 puntos</div><h3>Sobretasa a empresas grandes</h3><p>Su impuesto de renta sube de 35% a 40% en 2027 y 2028. Aplica desde 38.000 UVT de utilidad gravable, unos $2.116 millones. En 2029 y 2030 baja solo si la economía crece lo suficiente.</p></article>
+    <article class="tarjeta"><div class="cifra">23%</div><h3>Aportes patronales sobre sueldos altos</h3><p>La empresa paga 23% sobre la parte del sueldo que pase de tres salarios mínimos. Hoy casi no paga estos aportes si el sueldo es menor de diez. Toca a unos 618.000 empleados privados.</p></article>
+    <article class="tarjeta"><div class="cifra">$4,8 millones</div><h3>Sueldo desde el que se paga renta</h3><p>El umbral mensual estimado baja desde $7,3 millones. El nuevo tramo de 9% cuesta como máximo $1,85 millones al año por persona.</p></article>
+    <article class="tarjeta"><div class="cifra">$167.019</div><h3>Tope mensual de «IVA Cero»</h3><p>Es un piloto de 12 meses, en municipios y con personas seleccionadas. Debe arrancar en un plazo de 18 meses. No es una devolución para todo el país.</p></article>
+  </div>
+  <p class="nota">Pesos de 2027, con UVT de $55.673 y salario mínimo de $1.927.746. El umbral de renta es un cálculo propio.</p>
+</section>
+
+<section id="quien-paga">
+  <h2>¿Quién pone la plata?</h2>
+  <p>Así se repartirían 54,8 billones de pesos en 2028, según La Silla Vacía.</p>
+  <ul class="barras">
+    <li><span class="rotulo"><span>Hogares de los deciles 8 a 10</span><strong>24,2 billones · 44%</strong></span><span class="riel"><span style="width:100%"></span></span></li>
+    <li><span class="rotulo"><span>Estado, por recortes</span><strong>12,0 billones · 22%</strong></span><span class="riel"><span style="width:49.6%"></span></span></li>
+    <li><span class="rotulo"><span>Empresas grandes</span><strong>11,6 billones · 21%</strong></span><span class="riel"><span style="width:47.9%"></span></span></li>
+    <li><span class="rotulo"><span>Hogares de los deciles 4 a 7</span><strong>4,3 billones · 8%</strong></span><span class="riel"><span style="width:17.8%"></span></span></li>
+    <li><span class="rotulo"><span>Hogares de los deciles 1 a 3</span><strong>1,6 billones · 3%</strong></span><span class="riel"><span style="width:6.6%"></span></span></li>
+    <li><span class="rotulo"><span>Sin asignar en la fuente</span><strong>1,1 billones · 2%</strong></span><span class="riel"><span style="width:4.5%"></span></span></li>
+  </ul>
+  <p class="nota">Fuente: <a href="https://www.lasillavacia.com/silla-nacional/asi-quedo-la-tributaria-de-abelardo-cuanto-recoge-y-cuanto-le-toca-a-usted/">La Silla Vacía</a>, con el texto de la Cámara, anterior a la conciliación. Después salieron el impuesto al patrimonio y otros cobros al grupo alto, que quedaría cerca de 22,6 billones. «Deciles 8 a 10» empieza en hogares con unos $3,8 millones al mes: no son solo ricos.</p>
+  <p><strong>Los promedios esconden diferencias.</strong> El asalariado alto paga más. Quien tiene un gran patrimonio y dividendos altos puede pagar menos, porque se elimina el impuesto al patrimonio y el dividendo tributa al 10%.</p>
+</section>
+
+<section id="nomina">
+  <h2>El salto en los aportes patronales</h2>
+  <p>Esto pagaría de más la empresa cada mes, por cada trabajador. Hasta tres salarios mínimos no hay cambio.</p>
+  <ul class="barras calida">
+    <li><span class="rotulo"><span>Sueldo de 3,5 mínimos</span><strong>$222.000</strong></span><span class="riel"><span style="width:7.7%"></span></span></li>
+    <li><span class="rotulo"><span>Sueldo de 4,9 mínimos, el promedio del grupo</span><strong>$842.000</strong></span><span class="riel"><span style="width:29.2%"></span></span></li>
+    <li><span class="rotulo"><span>Sueldo de 6,5 mínimos</span><strong>$1.552.000</strong></span><span class="riel"><span style="width:53.8%"></span></span></li>
+    <li><span class="rotulo"><span>Sueldo de 9,5 mínimos</span><strong>$2.882.000</strong></span><span class="riel"><span style="width:100%"></span></span></li>
+  </ul>
+  <p class="nota">Cálculo propio para empresas exoneradas hoy, en pesos de 2027. No incluye pensión, caja de compensación ni riesgos laborales, que ya se pagan.</p>
+</section>
+
+<section id="preguntas">
+  <h2>¿Y a mí cómo me toca?</h2>
+  <details open><summary>¿Quién termina pagando el impuesto a las empresas?</summary>
+    <p>Las empresas grandes pagarían unos 11,6 billones de pesos más en 2028. Pero pueden pasar parte de esa cuenta: ganar menos, subir precios o pagar menos en salarios.</p>
+    <p>En Alemania, cerca de la mitad la pagan los trabajadores. En América Latina no encontramos una medición igual de precisa. Un estudio de diez países trabaja con dos posibilidades: nada o la mitad. En el segundo caso serían 5,8 billones, repartidos entre trabajadores formales e informales.</p></details>
+  <details><summary>¿Qué pasa con los empleos formales?</summary>
+    <p>Contratar a quien gana más de tres salarios mínimos costará más. El trabajador no recibe esa cuenta directamente. El riesgo es que sus aumentos sean menores o que le ofrezcan un contrato de prestación de servicios.</p>
+    <p>No sabemos cuántas empresas harían eso. Por nivel de sueldo, finanzas, tecnología y salud parecen los sectores más expuestos.</p></details>
+  <details><summary>¿IVA Cero llegará a los más pobres?</summary>
+    <p>Hay dos obstáculos. En Chocó, seis de cada diez hogares no tienen internet, y en La Guajira, casi la mitad. Además, solo cuenta la compra en un negocio que cobre IVA y dé factura electrónica con los datos del comprador.</p>
+    <p>En las principales ciudades, solo cerca de uno de cada 80 negocios pequeños tiene RUT y declara IVA. La ayuda puede quedarse en supermercados y ciudades conectadas.</p></details>
+  <details><summary>¿Qué arriesga la tienda del barrio?</summary>
+    <p>Una tienda o panadería de barrio le dejaba a su dueño cerca de $1,1 millones al mes en 2023. Si las ventas de bebidas y ultraprocesados bajaran 10%, perdería entre $47.000 y $100.000 al mes. Es un ejercicio, no una predicción.</p>
+    <p>Una gaseosa de litro y medio con mucha azúcar pagará $1.080 de impuesto en 2027.</p></details>
+  <details><summary>¿Dónde se sentirá el recorte del Estado?</summary>
+    <p>Las entidades nacionales deben reducir a la mitad el gasto en contratos de prestación de servicios en 2027, y bajar 20% el gasto en personal en 2028. Hay excepciones. Alcaldías y gobernaciones no están incluidas.</p>
+    <p>La mayoría de los contratos expuestos figura en Bogotá. El golpe puede doler más donde hay pocas empresas: en Vaupés, más de la mitad de la economía es administración pública, salud y educación.</p></details>
+  <details><summary>¿Cómo se reparte la carga dentro de Cali?</summary>
+    <p>En el corredor Norte–Sur pesan más los cambios en renta y en el costo del empleo formal. En Oriente y Ladera pesan más los precios. El nuevo cargo de energía sumaría unos $4.400 al mes con un consumo de 173 kWh.</p>
+    <p>Es una hipótesis razonable, no un hecho probado: aún no hay datos públicos por comuna. <a href="mapa-cali.html">Busca tu comuna en el mapa</a>.</p></details>
+</section>
+
+<section id="documentos">
+  <h2>Acceso a toda la investigación</h2>
+  <div class="rejilla">
+    <article class="tarjeta"><h3>Fase 1: ¿Quién paga?</h3><p>Análisis económico, político y territorial de la ley.</p><p class="accion"><a class="boton" href="docs/fase-1-quien-paga.pdf" download>Descargar PDF</a></p></article>
+    <article class="tarjeta"><h3>Fase 2: anexo empírico</h3><p>Seis cruces de datos y comparación con América Latina.</p><p class="accion"><a class="boton" href="metodologia.html">Leer el resumen</a></p><p class="nota"><a href="docs/fase-2-anexo-empirico.pdf" download>Descargar el anexo completo (PDF)</a></p></article>
+    <article class="tarjeta"><h3>Mapa de Cali</h3><p>Las 22 comunas y cinco formas de sentir la ley. Es una estimación cualitativa.</p><p class="accion"><a class="boton" href="mapa-cali.html">Abrir el mapa</a></p></article>
+    <article class="tarjeta"><h3>Matriz de datos</h3><p>Las cifras principales con su fuente, periodo y tipo de dato.</p><p class="accion"><a class="boton" href="data/matriz-incidencia.csv" download>Descargar CSV</a></p></article>
+  </div>
+  <h3>Fuentes principales</h3>
+  <ul>
+    <li><a href="https://www.minhacienda.gov.co/w/ley-rescate-economico-informe-conciliacion-texto-definitivo">Gaceta 2041: informe de conciliación</a>, Ministerio de Hacienda</li>
+    <li><a href="https://www.camara.gov.co/wp-content/uploads/2026/12/proyectos-ley/publicaciones/proyecto-36548/FINAL-TEXTO-CONCILIADO_20_12_26_9-PM-1.pdf">Texto conciliado del PL 477 de 2026 Cámara, 328 de 2026 Senado</a></li>
+    <li>DANE: <a href="https://www.dane.gov.co/files/operaciones/PM/bol-PM-2025.pdf">pobreza monetaria 2025</a>, <a href="https://www.dane.gov.co/files/operaciones/TICH/bol-TICH-2025.pdf">internet en hogares 2025</a> y <a href="https://www.dane.gov.co/files/operaciones/EMICRON/bol-EMICRON-24Ciudades-2025.pdf">micronegocios 2025</a></li>
+    <li><a href="https://www.carf.gov.co/documents/d/guest/pronunciamiento-ley-de-rescate-economico">CARF: pronunciamiento sobre el proyecto radicado</a></li>
+    <li>Observatorio Fiscal de la Universidad Javeriana, citado por <a href="https://www.portafolio.co/economia/gobierno/ley-de-rescate-economico-personas-naturales-aportarian-9-3-billones-mas-en-2027-con-renta-y-sin-patrimonio-508169">Portafolio</a> y <a href="https://forbes.co/economia-y-finanzas/ley-de-rescate-cerca-de-un-millon-de-colombianos-empezarian-a-pagar-impuesto-de-renta">Forbes</a></li>
+    <li><a href="https://idesc.cali.gov.co/">IDESC, Alcaldía de Cali</a>: límites de las comunas</li>
+  </ul>
+</section>
+</main>
+<footer><p>© 2026 <a href="https://labkoinos.github.io/">Koinos Lab</a> · <strong>Pablo Angarita Villa</strong>, politólogo especialista en desarrollo territorial y gestión pública.</p><p>Fecha de corte: 22 de diciembre de 2026. Material divulgativo; no es asesoría tributaria.</p></footer>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datos y metodología: Ley de Rescate Económico</title>
+<meta name="description" content="Seis cruces de datos y evidencia latinoamericana sobre la incidencia de la Ley de Rescate Económico.">
+<meta name="author" content="Pablo Angarita Villa, Koinos Lab">
+<meta property="og:site_name" content="Koinos Lab">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Datos y metodología: Ley de Rescate Económico">
+<meta property="og:description" content="Seis cruces de datos y evidencia latinoamericana sobre la incidencia de la Ley de Rescate Económico.">
+<style>
+:root { --tinta:#1f2933; --suave:#52606d; --linea:#d5dbe1; --fondo:#f6f7f8; --papel:#fff; --acento:#1f4e79; --calido:#b5391f; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:72px; }
+body { margin:0; background:var(--fondo); color:var(--tinta); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
+main, footer { max-width:1100px; margin:0 auto; padding:0 16px; }
+h1 { font-size:clamp(1.7rem,5.5vw,2.7rem); line-height:1.15; margin:0 0 12px; text-wrap:balance; }
+h2 { font-size:clamp(1.3rem,3.6vw,1.7rem); line-height:1.25; margin:0 0 8px; }
+h3 { font-size:1.08rem; line-height:1.3; margin:0 0 6px; }
+section { padding:30px 0; border-top:1px solid var(--linea); }
+section:first-child { border-top:0; }
+p { margin:0 0 12px; max-width:70ch; }
+a { color:var(--acento); }
+a:focus-visible, button:focus-visible, summary:focus-visible, .tabla:focus-visible { outline:3px solid #f0a202; outline-offset:2px; }
+.entrada { font-size:1.12rem; }
+.nota { font-size:.88rem; color:var(--suave); }
+.aviso { background:#fff8e6; border:1px solid #e3c878; border-radius:6px; padding:10px 14px; font-size:.94rem; max-width:none; }
+.rejilla { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); margin:16px 0; }
+.tarjeta { background:var(--papel); border:1px solid var(--linea); border-radius:6px; padding:16px; display:flex; flex-direction:column; }
+.tarjeta p { font-size:.95rem; }
+.tarjeta .accion { margin-top:auto; }
+.cifra { font-size:1.75rem; font-weight:700; line-height:1.15; color:var(--acento); margin-bottom:6px; font-variant-numeric:tabular-nums; }
+.boton { display:inline-flex; align-items:center; min-height:44px; padding:8px 16px; border-radius:6px; background:var(--acento); color:#fff; font-weight:600; text-decoration:none; border:1px solid var(--acento); }
+.boton.claro { background:var(--papel); color:var(--acento); }
+.botones { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0 0; }
+.tabla { overflow-x:auto; background:var(--papel); border:1px solid var(--linea); border-radius:6px; margin:12px 0; }
+table { border-collapse:collapse; width:100%; font-size:.92rem; min-width:560px; }
+th, td { text-align:left; vertical-align:top; padding:9px 12px; border-bottom:1px solid var(--linea); }
+tr:last-child td { border-bottom:0; }
+th { background:#eef2f5; }
+.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.barras { list-style:none; padding:0; margin:14px 0; display:grid; gap:12px; }
+.barras .rotulo { display:flex; justify-content:space-between; gap:12px; font-size:.95rem; }
+.barras .riel { display:block; height:14px; background:#e4e9ed; border-radius:3px; overflow:hidden; }
+.barras .riel span { display:block; height:100%; background:var(--acento); }
+.barras.calida .riel span { background:var(--calido); }
+details { background:var(--papel); border:1px solid var(--linea); border-radius:6px; margin:8px 0; padding:0 16px; }
+summary { cursor:pointer; font-weight:600; padding:12px 0; min-height:44px; }
+footer { font-size:.88rem; color:var(--suave); padding:20px 16px 36px; border-top:1px solid var(--linea); }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+.barra { position:sticky; top:0; z-index:1100; background:#fff; border-bottom:1px solid #d5dbe1; }
+.barra-int { max-width:1100px; margin:0 auto; padding:6px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 16px; }
+.marca { font-weight:700; color:#1f2933; text-decoration:none; min-height:44px; display:flex; align-items:center; }
+.barra ul { list-style:none; display:flex; flex-wrap:wrap; gap:4px; margin:0; padding:0; }
+.barra li a { display:flex; align-items:center; min-height:44px; padding:4px 12px; border-radius:6px; color:#1f4e79; text-decoration:none; font-size:.95rem; }
+.barra li a:hover { background:#eef2f5; }
+.barra li a[aria-current="page"] { font-weight:700; box-shadow:inset 0 -3px 0 #1f4e79; border-radius:0; }
+.barra a:focus-visible, .menu:focus-visible { outline:3px solid #f0a202; outline-offset:-2px; }
+.menu { display:none; font:inherit; font-weight:600; min-height:44px; padding:4px 14px; border:1px solid #8a96a1; border-radius:6px; background:#fff; color:#1f2933; cursor:pointer; }
+@media (max-width:719px) {
+  .js .menu { display:block; }
+  .barra ul { width:100%; flex-direction:column; padding-bottom:6px; }
+  .js .barra ul:not(.abierto) { display:none; }
+}
+</style>
+</head>
+<body>
+<nav class="barra" aria-label="Principal"><div class="barra-int"><a class="marca" href="index.html">Koinos Lab · Ley de Rescate</a><button class="menu" type="button" aria-expanded="false" aria-controls="enlaces">Menú</button><ul id="enlaces"><li><a href="index.html">Inicio</a></li><li><a href="mapa-cali.html">Mapa de Cali</a></li><li><a href="metodologia.html" aria-current="page">Datos y Metodología</a></li><li><a href="index.html#documentos">Documentos</a></li></ul></div></nav>
+<script>document.documentElement.classList.add("js");(function(){var b=document.querySelector(".menu"),u=document.getElementById("enlaces");function f(a){u.classList.toggle("abierto",a);b.setAttribute("aria-expanded",a);}b.onclick=function(){f(!u.classList.contains("abierto"));};u.onclick=function(){f(false);};document.addEventListener("keydown",function(e){if(e.key==="Escape"&&u.classList.contains("abierto")){f(false);b.focus();}});})();</script>
+<main>
+<section>
+  <h1>Datos y metodología</h1>
+  <p class="entrada">La evidencia acota los efectos de la ley, pero no permite un porcentaje único de traslado a salarios ni una medición por barrio.</p>
+  <p>Esta página resume la Fase 2. Los cálculos propios son estáticos: no incluyen evasión, despidos, cambios de consumo ni ajustes de inversión.</p>
+  <div class="botones"><a class="boton" href="docs/fase-2-anexo-empirico.pdf" download>Descargar el anexo completo</a><a class="boton claro" href="data/matriz-incidencia.csv" download>Descargar los datos (CSV)</a></div>
+</section>
+
+<section id="cruces">
+  <h2>Los seis cruces</h2>
+  <div class="tabla" tabindex="0" role="region" aria-label="Matriz de los seis cruces"><table>
+    <thead><tr><th>Dimensión</th><th>Fuente principal</th><th>Hallazgo o proxy</th><th>Límite de datos</th></tr></thead>
+    <tbody>
+    <tr><td>1. Impuesto a las empresas</td><td>Pessino et al. (2025); Lobel (2024)</td><td>De 11,6 billones, los trabajadores absorben 0, 1,4 o 5,8 según el escenario</td><td>Son supuestos y un proxy, no una estimación causal</td></tr>
+    <tr><td>2. Nómina</td><td>GEIH en la <a href="https://www.camara.gov.co/wp-content/uploads/2026/10/proyectos-ley/documentos/proyecto-36548/PROYECTO-DE-LEY-Rescate-Economico-2026-VSD-RADICADA-1.pdf">exposición de motivos</a>; <a href="https://www.dane.gov.co/files/operaciones/RELAB/pres-RELAB-abr2025.pdf">RELAB-PILA</a></td><td>618.000 empleados privados entre 3 y 10 salarios mínimos; sobrecosto medio de 8,9% del salario</td><td>No hay cruce público de sector por rango salarial</td></tr>
+    <tr><td>3. IVA Cero</td><td><a href="https://www.dane.gov.co/files/operaciones/TICH/bol-TICH-2025.pdf">DANE, TIC 2025</a>; <a href="https://www.dane.gov.co/files/operaciones/EMICRON/bol-EMICRON-24Ciudades-2025.pdf">EMICRON 2025</a></td><td>Cerca de 1,3% de los micronegocios urbanos tiene RUT y declara IVA</td><td>No hay cruce público de pobreza e internet por ciudad</td></tr>
+    <tr><td>4. Tiendas</td><td><a href="https://www.dane.gov.co/files/operaciones/EMICRON/bol-EMICRON-PanaderiasTiendasBarrio-2023.pdf">EMICRON 2023</a></td><td>Si la categoría gravada baja 10%, el tendero pierde entre 4,2% y 8,9% de su ingreso</td><td>No hay gasto en bebidas por estrato ni margen por producto</td></tr>
+    <tr><td>5. Recorte estatal</td><td><a href="https://www.datos.gov.co/d/jbjy-vk9h">SECOP II 2025</a>; <a href="https://www.datos.gov.co/d/5phs-yqfw">PGN 2026</a>; <a href="https://www.dane.gov.co/files/operaciones/PIB/anex-PIBDep-Activecono-2025pr.xlsx">PIB departamental</a></td><td>Unas 94.800 vinculaciones por contrato y 10,8 billones de planta expuestos</td><td>SECOP registra la sede de la entidad, no el lugar de trabajo</td></tr>
+    <tr><td>6. Cali</td><td>EMCALI 2026; estrato y Sisbén III, 2015</td><td>El cargo de energía suma $4.368 al mes con 173 kWh</td><td>No hay consumo, ingreso ni nómina públicos por comuna</td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="latam">
+  <h2>¿Cuánto del impuesto llega a los salarios?</h2>
+  <p>Solo el estudio de Alemania estima el traslado del impuesto a las empresas. Los demás son supuestos de modelo, efectos agregados o impuestos a la nómina. No son intercambiables.</p>
+  <div class="tabla" tabindex="0" role="region" aria-label="Comparación internacional"><table>
+    <thead><tr><th>País</th><th>Estudio</th><th>Traslado a salarios</th><th>Mecanismo en economía informal</th></tr></thead>
+    <tbody>
+    <tr><td>Alemania</td><td><a href="https://www.aeaweb.org/articles?id=10.1257/aer.20130570">Fuest, Peichl y Siegloch (2018)</a>*</td><td>Cerca de 51%, estimado</td><td>No aplica: informalidad baja</td></tr>
+    <tr><td>Brasil, México, Chile, Perú, Colombia y otros cinco</td><td><a href="https://academic.oup.com/ooec/article/4/Supplement_1/i447/8046476">Pessino, Rasteletti, Artana y Lustig (2025)</a></td><td>0% o 50%, por supuesto</td><td>El 50% se reparte entre formales e informales. Los autores lo ven defendible para Colombia, no necesariamente para los demás</td></tr>
+    <tr><td>15 países de América Latina</td><td><a href="https://www.redalyc.org/journal/2821/282142131013/html/">Lora y Fajardo-González (2016)</a></td><td>Sin relación agregada significativa</td><td>Con más control estatal cae el empleo de educación media y alta</td></tr>
+    <tr><td>Brasil</td><td><a href="https://felipelobel.com/assets/Lobel_JMP.pdf">Lobel (2024)</a></td><td>12% a trabajadores, 65% a consumidores, 23% a dueños. Impuesto a la nómina</td><td>La ganancia salarial se concentra en los mejor pagados</td></tr>
+    <tr><td>Chile</td><td>Gruber (1997)*</td><td>Cerca de 100%. Impuesto a la nómina</td><td>Mide el sector formal</td></tr>
+    <tr><td>Colombia</td><td><a href="https://www.nber.org/papers/w13855">Kugler y Kugler (2009)</a>*</td><td>14% a 23%. Impuesto a la nómina</td><td>Parte del ajuste es menos empleo formal</td></tr>
+    <tr><td>Colombia</td><td><a href="https://ideas.repec.org/p/ehl/lserod/123052.html">Bernal, Meléndez, Eslava y Pinzón (2017)</a></td><td>Cerca de 20%. Reducción de aportes de 2012</td><td>El empleo subió 4,3%, sin efecto significativo en empresas medianas y grandes</td></tr>
+    </tbody></table></div>
+  <p class="nota">* Consultado en extracto o fuente secundaria. No encontramos una estimación a nivel de firma del traslado del impuesto corporativo a salarios en Brasil, México, Chile o Perú.</p>
+
+  <h3>Cómo cambia el reparto de 11,6 billones en 2028</h3>
+  <div class="tabla" tabindex="0" role="region" aria-label="Escenarios de reparto"><table>
+    <thead><tr><th>Escenario</th><th class="num">Trabajadores</th><th class="num">Consumidores</th><th class="num">Accionistas</th></tr></thead>
+    <tbody>
+    <tr><td>Alemania, 51%</td><td class="num">5,9</td><td class="num">0</td><td class="num">5,7</td></tr>
+    <tr><td>Regional base, 0%</td><td class="num">0</td><td class="num">0</td><td class="num">11,6</td></tr>
+    <tr><td>Regional alternativo, 50%</td><td class="num">5,8</td><td class="num">0</td><td class="num">5,8</td></tr>
+    <tr><td>Proxy de Brasil, nómina</td><td class="num">1,4</td><td class="num">7,5</td><td class="num">2,7</td></tr>
+    </tbody></table></div>
+  <p class="nota">Billones de pesos. Los 11,6 billones son la carga neta de las empresas grandes; la sobretasa de cinco puntos aporta cerca de 9,1. El cero en consumidores es un supuesto.</p>
+</section>
+
+<section id="mapa-reglas">
+  <h2>Cómo se hizo el mapa de Cali</h2>
+  <p>Los niveles Bajo, Medio y Alto salen de reglas fijas sobre dos datos de 2015: estrato de las manzanas y personas en Sisbén III. Son una <strong>estimación cualitativa, pendiente de cruce SUI–DANE</strong>.</p>
+  <p>Las capas de energía, IVA Cero y tiendas usan datos parecidos. Que sus mapas coincidan no prueba la hipótesis.</p>
+  <p>El daño del terremoto del 10 de agosto de 2026 a los negocios se reportó sobre todo en las comunas 17 y 19, que tienen vulnerabilidad baja en el índice. Los balances varían: la Gobernación contó <a href="https://www.elpais.com.co/cali/cuanto-costara-la-reconstruccion-de-cali-y-los-municipios-del-valle-detalles-de-las-afectaciones-en-los-negocios-1626.html">1.219 unidades productivas</a> en el Valle en un reporte preliminar, y reportes posteriores hablan de más de 7.000 solo en Cali.</p>
+  <p><a href="mapa-cali.html">Abrir el mapa</a></p>
+</section>
+
+<section id="limites">
+  <h2>Límites</h2>
+  <ul>
+    <li><strong>Versiones del texto.</strong> La carga por deciles usa el texto de la Cámara. No hay un cálculo publicado con el texto conciliado.</li>
+    <li><strong>Años distintos.</strong> Se combinan datos de 2015 a 2026.</li>
+    <li><strong>Prensa y gremios.</strong> Las cifras de Fenalco, del terremoto y la carga de 11,6 billones no son estadísticas oficiales.</li>
+    <li><strong>Datos que faltan.</strong> El anexo indica qué tabla pedir a MinSalud, DANE, DIAN, EMCALI y otras entidades.</li>
+  </ul>
+</section>
+</main>
+<footer><p>© 2026 <a href="https://labkoinos.github.io/">Koinos Lab</a> · <strong>Pablo Angarita Villa</strong>, politólogo especialista en desarrollo territorial y gestión pública.</p><p>Fecha de corte: 22 de diciembre de 2026. Material divulgativo; no es asesoría tributaria.</p></footer>
+</body>
+</html>
